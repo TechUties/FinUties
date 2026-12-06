@@ -1,3 +1,11 @@
+# Continuous integration for the public FinUties repository.
+#
+# Policy: only `terminal` and `secrets` block a merge (they are the required
+# checks in the "main" ruleset). Every other job is advisory: it shows red and
+# lists its findings in the run summary, and the findings are worked on later.
+#
+# No repository secrets are used. The default token is read-only.
+
 name: CI
 
 on:
@@ -5,26 +13,134 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  validate:
+  terminal:
+    name: terminal
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: terminal
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
         with:
           node-version: "22"
           cache: npm
           cache-dependency-path: terminal/package-lock.json
+      - name: Install
+        run: npm ci --no-audit --no-fund
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Build output hygiene
+        run: node ../tools/ci/dist-check.mjs dist
 
-      - name: Validate notebooks (static)
+  secrets:
+    name: secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install gitleaks
+        run: bash tools/ci/install-gitleaks.sh "$RUNNER_TEMP/bin"
+      - name: Scan new commits
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.sha }}
+        run: bash tools/ci/scan-secrets.sh "$RUNNER_TEMP/bin/gitleaks"
+
+  quality:
+    name: quality (advisory)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Notebook structure
+        if: ${{ hashFiles('notebooks/**/*.ipynb') != '' }}
         run: node tools/validate-notebooks.mjs
-
-      - name: Terminal unit tests and build
-        working-directory: terminal
+      - name: Notebook outputs are cleared
+        if: ${{ !cancelled() }}
+        run: node tools/ci/notebook-outputs-check.mjs
+      - name: Relative links in Markdown
+        if: ${{ !cancelled() }}
+        run: node tools/ci/md-links-check.mjs
+      - name: Python errors (ruff, errors only)
+        if: ${{ !cancelled() }}
+        env:
+          RUFF_FORMAT: github
         run: |
-          npm ci
-          npm run typecheck
-          npm test
-          npm run build
+          python -m pip install --disable-pip-version-check --quiet "ruff==0.17.6"
+          bash tools/ci/ruff-errors.sh
+
+  supply-chain:
+    name: supply-chain (advisory)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: npm audit (high and critical)
+        working-directory: terminal
+        run: npm audit --audit-level=high
+      - name: pip-audit
+        if: ${{ !cancelled() }}
+        run: |
+          python -m pip install --disable-pip-version-check --quiet "pip-audit==2.10.1"
+          bash tools/ci/pip-audit-all.sh
+      - name: Dependency review (new high or critical)
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high
+
+  boundary:
+    name: boundary (advisory)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - name: Public boundary check
+        run: node tools/ci/boundary-check.mjs
