@@ -31,7 +31,7 @@ jobs:
     outputs:
       has_docker: ${{ steps.docker.outputs.present }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -40,7 +40,7 @@ jobs:
           git fetch --no-tags origin main
           git merge-base --is-ancestor "$GITHUB_SHA" origin/main \
             || { echo "::error::tag $GITHUB_REF_NAME is not on main"; exit 1; }
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
@@ -59,7 +59,7 @@ jobs:
           tar -czf "out/finuties-terminal-${GITHUB_REF_NAME}.tar.gz" -C terminal dist
           (cd terminal && npm sbom --sbom-format cyclonedx --omit dev) > "out/finuties-terminal-${GITHUB_REF_NAME}.sbom.cdx.json"
           (cd out && sha256sum ./* > SHA256SUMS)
-      - uses: actions/attest-build-provenance@v3
+      - uses: actions/attest-build-provenance@v4
         with:
           subject-path: out/finuties-terminal-*.tar.gz
       - name: Publish GitHub Release
@@ -89,7 +89,7 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Build and push ${{ matrix.arch }}
@@ -126,7 +126,7 @@ jobs:
             "${IMAGE}:${GITHUB_REF_NAME}-amd64" "${IMAGE}:${GITHUB_REF_NAME}-arm64"
           digest="$(docker buildx imagetools inspect "${IMAGE}:${GITHUB_REF_NAME}" --format '{{json .Manifest.Digest}}' | tr -d '"')"
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
-      - uses: actions/attest-build-provenance@v3
+      - uses: actions/attest-build-provenance@v4
         with:
           subject-name: ${{ env.IMAGE }}
           subject-digest: ${{ steps.combine.outputs.digest }}
