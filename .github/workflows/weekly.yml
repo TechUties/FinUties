@@ -1,0 +1,69 @@
+# Weekly health scan. Never blocks anything: it collects findings into one
+# summary so they can be worked on later.
+
+name: Weekly scan
+
+on:
+  schedule:
+    - cron: "0 5 * * 1" # Monday 05:00 UTC (06:00 Zurich in winter, 07:00 in summer)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    name: weekly scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: |
+          bash tools/ci/install-gitleaks.sh "$RUNNER_TEMP/bin"
+          python -m pip install --disable-pip-version-check --quiet "pip-audit==2.10.1"
+      - name: Run all checks
+        run: |
+          set +e
+          declare -A result
+          run() { local name="$1"; shift; echo "::group::$name"; "$@"; local rc=$?; echo "::endgroup::"; result[$name]=$([ $rc -eq 0 ] && echo pass || echo "flag"); }
+
+          run "secrets (full history)" env EVENT=schedule bash tools/ci/scan-secrets.sh "$RUNNER_TEMP/bin/gitleaks"
+          run "npm audit" npm --prefix terminal audit --audit-level=high
+          run "pip-audit" bash tools/ci/pip-audit-all.sh
+          run "boundary" node tools/ci/boundary-check.mjs
+          run "notebook outputs" node tools/ci/notebook-outputs-check.mjs
+          run "relative links" node tools/ci/md-links-check.mjs
+
+          {
+            echo "### Weekly scan $(date -u +%Y-%m-%d)"
+            echo
+            echo "| Check | Result |"
+            echo "| --- | --- |"
+            for k in "${!result[@]}"; do echo "| $k | ${result[$k]} |"; done | sort
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          printf '{' > weekly-findings.json
+          first=1
+          for k in "${!result[@]}"; do
+            [ $first = 1 ] || printf ',' >> weekly-findings.json
+            printf '"%s":"%s"' "$k" "${result[$k]}" >> weekly-findings.json
+            first=0
+          done
+          printf '}\n' >> weekly-findings.json
+          cat weekly-findings.json
+          exit 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: weekly-findings
+          path: weekly-findings.json
+          retention-days: 30
