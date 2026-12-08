@@ -9,7 +9,7 @@
     "start": "tsc && node dist/index.js"
   },
   "devDependencies": {
-    "@types/node": "22.19.1",
+    "@types/node": "26.6.11",
     "typescript": "5.9.3"
   }
 }
