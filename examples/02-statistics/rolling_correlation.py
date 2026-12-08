@@ -1,3 +1,9 @@
+# finuties-example:
+#   question: How stable is the Brent/WTI correlation over time?
+#   routes: /api/v1/economics/eia-series
+#   key: free
+#   level: intermediate
+#   runtime: under 1 s
 """Rolling 63-day correlation of daily log returns between two series.
 
     python examples/02-statistics/rolling_correlation.py                          # Brent vs WTI

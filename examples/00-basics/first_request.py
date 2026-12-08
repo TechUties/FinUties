@@ -1,3 +1,9 @@
+# finuties-example:
+#   question: What do the latest weekly wheat positioning rows look like?
+#   routes: /api/v1/cftc/legacy_futures-facts
+#   key: free
+#   level: beginner
+#   runtime: under 1 s
 """Step 2: your first data request.
 
 Weekly CFTC Commitments of Traders (legacy futures report) for wheat, five rows.

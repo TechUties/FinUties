@@ -1,3 +1,10 @@
+// finuties-example:
+//   question: How do I connect, page through results and handle errors in JavaScript?
+//   routes: /health, /api/v1/auth/me, /api/v1/cftc/legacy_futures-facts, /api/v1/economics/bls-series
+//   key: free
+//   level: beginner
+//   runtime: under 1 s
+
 // The four basics in JavaScript (Node 22): connect, first request, paging, errors.
 //
 //   export FINUTIES_API_KEY=...

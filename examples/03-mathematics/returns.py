@@ -1,3 +1,9 @@
+# finuties-example:
+#   question: When do simple and log returns differ, and how do they compound and annualise?
+#   routes: /api/v1/economics/eia-series
+#   key: optional
+#   level: intermediate
+#   runtime: under 1 s
 """Simple vs log returns, compounding and annualising.
 
     python examples/03-mathematics/returns.py            # synthetic numbers, no key needed

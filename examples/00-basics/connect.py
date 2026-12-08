@@ -1,3 +1,9 @@
+# finuties-example:
+#   question: Is the API up, and is my key accepted?
+#   routes: /health, /api/v1/auth/me
+#   key: free
+#   level: beginner
+#   runtime: under 1 s
 """Step 1: connect and check your key.
 
     export FINUTIES_API_KEY=...   # free account key from finuties.com Settings

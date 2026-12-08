@@ -1,3 +1,9 @@
+# finuties-example:
+#   question: How do orders, a state machine, paper fills and an audit log fit together?
+#   routes: none
+#   key: none
+#   level: advanced
+#   runtime: under 1 s
 """A minimal paper-trading loop. Toy example, not a strategy.
 
     python examples/04-trading-backend/run_toy_loop.py              # synthetic prices, no key

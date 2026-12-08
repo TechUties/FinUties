@@ -1,3 +1,9 @@
+# finuties-example:
+#   question: How far did a value fall from its running peak, and for how long?
+#   routes: /api/v1/economics/eia-series
+#   key: optional
+#   level: intermediate
+#   runtime: under 1 s
 """Drawdown: how far a value fell from its running peak.
 
     python examples/03-mathematics/drawdown.py            # synthetic path

@@ -1,3 +1,9 @@
+# finuties-example:
+#   question: How do I read a long series page by page?
+#   routes: /api/v1/economics/bls-series
+#   key: free
+#   level: beginner
+#   runtime: under 1 s
 """Step 3: paging through a longer result with limit and offset.
 
 US CPI (BLS series CUUR0000SA0, not seasonally adjusted), 100 rows per page, at most 3 pages.

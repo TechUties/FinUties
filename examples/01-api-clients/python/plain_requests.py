@@ -1,3 +1,9 @@
+# finuties-example:
+#   question: How do I call the API with the plain requests library?
+#   routes: /api/v1/rates/treasury-yield-series
+#   key: free
+#   level: beginner
+#   runtime: live only
 """Calling the API from Python with the popular `requests` library (no FinUties helper).
 
     pip install -r examples/requirements.txt

@@ -1,3 +1,9 @@
+# finuties-example:
+#   question: What do retries, clear errors and paging look like with the shared client?
+#   routes: /api/v1/rates/treasury-yield-series
+#   key: free
+#   level: beginner
+#   runtime: under 1 s
 """The same call with the shared example client (retries, clear errors, paging).
 
     python examples/01-api-clients/python/with_shared_client.py

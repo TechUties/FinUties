@@ -1,0 +1,58 @@
+name: Example request
+description: Ask for a new example, or offer to write one.
+labels: ["example request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One example answers one question with raw data a free key can read and a textbook method.
+        Please do not paste API keys, account e-mails or screenshots that show your key.
+        Account, plan, billing or data access questions go to https://www.finuties.com, not here.
+  - type: input
+    id: question
+    attributes:
+      label: The question the example answers
+      placeholder: "Is this week's wheat positioning unusual compared with its own history?"
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Data and routes
+      description: Which dataset, and the route if you know it (see examples/routes.txt). Only public routes and raw data a free key can read.
+      placeholder: "CFTC Commitments of Traders, GET /api/v1/cftc/legacy_futures-facts?commodity=WHEAT"
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Method
+      description: The textbook method you have in mind (for example a z-score against a rolling window), and its settings.
+  - type: dropdown
+    id: language
+    attributes:
+      label: Format
+      options:
+        - Python script
+        - Notebook
+        - TypeScript or JavaScript
+        - curl
+        - No preference
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: Level
+      options:
+        - beginner
+        - intermediate
+        - advanced
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Before you send
+      options:
+        - label: The example would make no recommendation and no performance claim.
+          required: true
+        - label: I would like to write it myself (start from examples/_template/).

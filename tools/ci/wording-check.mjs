@@ -30,7 +30,12 @@ async function walk(dir) {
   return out;
 }
 
-const files = [...(await walk(join(ROOT, "examples"))), join(ROOT, "README.md")];
+const files = [
+  ...(await walk(join(ROOT, "examples"))),
+  ...(await walk(join(ROOT, "quickstart"))),
+  join(ROOT, "README.md"),
+  join(ROOT, "CONTRIBUTING.md"),
+];
 const problems = [];
 for (const file of files) {
   let text = await readFile(file, "utf8");

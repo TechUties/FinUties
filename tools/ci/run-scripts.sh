@@ -27,5 +27,6 @@ run "$PY" "$E/03-mathematics/ratios.py"
 run "$PY" "$E/03-mathematics/monte_carlo.py"
 run "$PY" "$E/03-mathematics/timezones_dst.py"
 run "$PY" "$E/04-trading-backend/run_toy_loop.py"
+run "$PY" "$E/_template/example.py"
 echo "scripts: $((n - fail)) passed, $fail failed"
 [ "$fail" = 0 ]
