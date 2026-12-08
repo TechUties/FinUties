@@ -1,0 +1,28 @@
+{
+ "synthetic": true,
+ "about": "Synthetic fixture for offline runs (FINUTIES_MODE=fixtures). Generated numbers, not real data.",
+ "responses": [
+  {
+   "status": 200,
+   "body": {
+    "schema": "explain.v1",
+    "generated_at": "2026-11-27T07:00:00Z",
+    "as_of": null,
+    "freshness": "fresh",
+    "lang": "en",
+    "refusal": null,
+    "why": [],
+    "data": {
+     "code": "data_aging",
+     "kind": "caution",
+     "text": "The newest data is a few hours old; the picture may have moved on."
+    },
+    "meta": {
+     "cache_ttl_s": 86400,
+     "computed_with": "synthetic"
+    },
+    "synthetic": true
+   }
+  }
+ ]
+}

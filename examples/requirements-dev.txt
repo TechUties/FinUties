@@ -1,0 +1,2 @@
+# Offline tests (python -m pytest tests). No network, no key.
+pytest==9.2.0

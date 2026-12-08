@@ -1,0 +1,44 @@
+{
+ "synthetic": true,
+ "about": "Synthetic fixture for offline runs (FINUTIES_MODE=fixtures). Generated numbers, not real data.",
+ "responses": [
+  {
+   "status": 200,
+   "body": {
+    "service": "FinUties data API",
+    "base_url": "https://data.finuties.com",
+    "status": "online",
+    "auth": {
+     "header": "Authorization: Bearer <key>",
+     "alternative_header": "X-API-Key: <key>",
+     "signup": "waitlist",
+     "who_am_i": "GET /api/v1/auth/me"
+    },
+    "datasets": [
+     {
+      "name": "economics",
+      "example": "/api/v1/economics/bls-series?series_id=CUSR0000SA0",
+      "freshness_target": "daily"
+     },
+     {
+      "name": "positioning",
+      "example": "/api/v1/economics/bls-series?series_id=CUSR0000SA0",
+      "freshness_target": "weekly"
+     },
+     {
+      "name": "rates",
+      "example": "/api/v1/economics/bls-series?series_id=CUSR0000SA0",
+      "freshness_target": "daily"
+     }
+    ],
+    "links": {
+     "resources": "/api/v1/resources",
+     "recipes": "/api/v1/recipes",
+     "openapi": "/openapi.json"
+    },
+    "not_investment_advice": true,
+    "synthetic": true
+   }
+  }
+ ]
+}

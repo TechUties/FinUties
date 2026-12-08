@@ -1,0 +1,51 @@
+{
+ "synthetic": true,
+ "about": "Synthetic fixture for offline runs (FINUTIES_MODE=fixtures). Generated numbers, not real data.",
+ "responses": [
+  {
+   "status": 200,
+   "body": {
+    "synthetic": true,
+    "domains": {
+     "economics": {
+      "description": "Official statistics: prices, labour, energy",
+      "resources": [
+       "bls-series",
+       "eia-series",
+       "bea-series"
+      ],
+      "coverage": "US",
+      "commercial_slo": true
+     },
+     "positioning": {
+      "description": "Futures positioning reports",
+      "resources": [
+       "legacy_futures-facts",
+       "legacy_combined-facts"
+      ],
+      "coverage": "US futures",
+      "commercial_slo": true
+     },
+     "rates": {
+      "description": "Interest rates and Treasury data",
+      "resources": [
+       "treasury-yield-series",
+       "fed-h15-series"
+      ],
+      "coverage": "US",
+      "commercial_slo": true
+     },
+     "ownership": {
+      "description": "Institutional holdings from 13F filings",
+      "resources": [
+       "top-companies",
+       "holdings"
+      ],
+      "coverage": "US",
+      "commercial_slo": true
+     }
+    }
+   }
+  }
+ ]
+}

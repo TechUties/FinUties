@@ -2,7 +2,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
-const NOTEBOOK_ROOT = resolve(process.cwd(), "notebooks");
+const NOTEBOOK_ROOT = resolve(process.cwd(), "examples");
 const FORBIDDEN_PATTERNS = [
   /fin_sk_[A-Za-z0-9_-]{16,}/g,
   /AKIA[0-9A-Z]{16}/g,
@@ -58,7 +58,7 @@ function validateNotebookStructure(nb, relPath) {
 }
 
 const notebooks = await listNotebookFiles(NOTEBOOK_ROOT);
-if (!notebooks.length) throw new Error("No notebooks found under notebooks/");
+if (!notebooks.length) throw new Error("No notebooks found under examples/");
 
 for (const filePath of notebooks) {
   const relPath = filePath.replace(`${process.cwd()}/`, "");
@@ -71,6 +71,11 @@ for (const filePath of notebooks) {
   }
 
   validateNotebookStructure(parsed, relPath);
+  for (const [idx, cell] of (parsed.cells ?? []).entries()) {
+    if (cell.cell_type === "code" && ((cell.outputs ?? []).length || cell.execution_count !== null && cell.execution_count !== undefined)) {
+      throw new Error(`${relPath}: code cell ${idx} has saved outputs; clear them before committing`);
+    }
+  }
 
   const mergedText = extractNotebookText(parsed);
   for (const pattern of FORBIDDEN_PATTERNS) {
@@ -82,16 +87,13 @@ for (const filePath of notebooks) {
 
 const envExample = await readFile(resolve(NOTEBOOK_ROOT, ".env.example"), "utf8");
 if (!envExample.includes("FINUTIES_API_KEY=")) {
-  throw new Error("notebooks/.env.example must include FINUTIES_API_KEY=");
-}
-if (!/auth\/sandbox/.test(envExample)) {
-  throw new Error("notebooks/.env.example must mention POST /api/v1/auth/sandbox");
+  throw new Error("examples/.env.example must include FINUTIES_API_KEY=");
 }
 
 const requirements = await readFile(resolve(NOTEBOOK_ROOT, "requirements.txt"), "utf8");
 for (const dep of ["requests", "pandas", "matplotlib", "python-dotenv"]) {
   if (!requirements.includes(dep)) {
-    throw new Error(`notebooks/requirements.txt missing dependency: ${dep}`);
+    throw new Error(`examples/requirements.txt missing dependency: ${dep}`);
   }
 }
 

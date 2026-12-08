@@ -1,0 +1,29 @@
+name: Data question
+description: A question about a dataset or route used by the examples.
+labels: ["data question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask about what a field means, why a value looks odd, or which route fits your use case.
+        Questions about your account, plan, billing or data access go to https://www.finuties.com, not here.
+        Please do not paste API keys.
+  - type: input
+    id: route
+    attributes:
+      label: Route
+      description: For example GET /api/v1/positioning/legacy_futures-facts?commodity=WHEAT
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Sample of the response
+      description: A few rows are enough. Remove keys and personal data.
+      render: json

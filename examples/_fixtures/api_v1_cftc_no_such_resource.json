@@ -1,0 +1,12 @@
+{
+ "synthetic": true,
+ "about": "Synthetic fixture for offline runs (FINUTIES_MODE=fixtures). Generated numbers, not real data.",
+ "responses": [
+  {
+   "status": 404,
+   "body": {
+    "detail": "Not Found"
+   }
+  }
+ ]
+}

@@ -23,13 +23,12 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Required check (ruleset). The Terminal is hosted at terminal.finuties.com and is no longer
+  # part of this repository (retired 2026-12-08). The job keeps its name and checks that it stays so.
   terminal:
     name: terminal
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    defaults:
-      run:
-        working-directory: terminal
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
         with:
@@ -37,18 +36,8 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: "22"
-          cache: npm
-          cache-dependency-path: terminal/package-lock.json
-      - name: Install
-        run: npm ci --no-audit --no-fund
-      - name: Typecheck
-        run: npm run typecheck
-      - name: Unit tests
-        run: npm test
-      - name: Build
-        run: npm run build
-      - name: Build output hygiene
-        run: node ../tools/ci/dist-check.mjs dist
+      - name: Terminal is hosted at terminal.finuties.com, not in this repository
+        run: node tools/ci/terminal-hosted-check.mjs
 
   secrets:
     name: secrets
@@ -84,22 +73,69 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Notebook structure
-        if: ${{ hashFiles('notebooks/**/*.ipynb') != '' }}
-        run: node tools/validate-notebooks.mjs
-      - name: Notebook outputs are cleared
-        if: ${{ !cancelled() }}
-        run: node tools/ci/notebook-outputs-check.mjs
       - name: Relative links in Markdown
-        if: ${{ !cancelled() }}
         run: node tools/ci/md-links-check.mjs
-      - name: Python errors (ruff, errors only)
+      - name: Python errors (ruff, pyflakes and syntax errors)
         if: ${{ !cancelled() }}
         env:
           RUFF_FORMAT: github
         run: |
           python -m pip install --disable-pip-version-check --quiet "ruff==0.17.6"
           bash tools/ci/ruff-errors.sh
+
+  # Offline layer for the examples: no key, no network, no repository secrets.
+  # FINUTIES_MODE=fixtures makes the shared clients answer from examples/_fixtures (synthetic data).
+  examples:
+    name: examples (advisory)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FINUTIES_MODE: fixtures
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            examples/requirements.txt
+            examples/requirements-dev.txt
+      - name: Install (pinned)
+        run: python -m pip install --disable-pip-version-check --quiet -r examples/requirements.txt -r examples/requirements-dev.txt
+      - name: Routes, files and secrets (every path must be in examples/routes.txt)
+        run: node tools/validate-examples.mjs
+      - name: Notebook structure
+        if: ${{ !cancelled() }}
+        run: node tools/validate-notebooks.mjs
+      - name: Notebook outputs are cleared
+        if: ${{ !cancelled() }}
+        run: node tools/ci/notebook-outputs-check.mjs
+      - name: Wording
+        if: ${{ !cancelled() }}
+        run: node tools/ci/wording-check.mjs
+      - name: Every notebook runs top to bottom (nbformat + nbclient, synthetic fixtures)
+        if: ${{ !cancelled() }}
+        run: python tools/ci/run-notebooks.py
+      - name: Every script runs (synthetic fixtures)
+        if: ${{ !cancelled() }}
+        run: bash tools/ci/run-scripts.sh
+      - name: Offline tests (synthetic data, no key, no network)
+        if: ${{ !cancelled() }}
+        run: |
+          python -m pytest -q tests
+          node --test tests/js/*.test.mjs
+      - name: TypeScript example typecheck
+        if: ${{ !cancelled() }}
+        working-directory: examples/01-api-clients/typescript
+        run: |
+          npm ci --no-audit --no-fund
+          npm run typecheck
 
   supply-chain:
     name: supply-chain (advisory)
@@ -117,8 +153,8 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: npm audit (high and critical)
-        working-directory: terminal
+      - name: npm audit (high and critical, TypeScript example)
+        working-directory: examples/01-api-clients/typescript
         run: npm audit --audit-level=high
       - name: pip-audit
         if: ${{ !cancelled() }}

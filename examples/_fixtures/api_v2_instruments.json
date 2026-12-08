@@ -1,0 +1,92 @@
+{
+ "synthetic": true,
+ "about": "Synthetic fixture for offline runs (FINUTIES_MODE=fixtures). Generated numbers, not real data.",
+ "responses": [
+  {
+   "status": 200,
+   "body": {
+    "schema": "instruments.v1",
+    "generated_at": "2026-11-27T07:00:00Z",
+    "as_of": null,
+    "freshness": "fresh",
+    "lang": "en",
+    "refusal": null,
+    "why": [],
+    "data": {
+     "instruments": [
+      {
+       "id": "US500",
+       "name": "US 500",
+       "asset_class": "index",
+       "quote_ccy": "USD",
+       "session": "24h_weekdays",
+       "aliases": [
+        "SPX",
+        "S&P 500"
+       ]
+      },
+      {
+       "id": "GER40",
+       "name": "Germany 40",
+       "asset_class": "index",
+       "quote_ccy": "EUR",
+       "session": "24h_weekdays",
+       "aliases": [
+        "DAX"
+       ]
+      },
+      {
+       "id": "EURUSD",
+       "name": "Euro / US dollar",
+       "asset_class": "fx",
+       "quote_ccy": "USD",
+       "session": "24h_weekdays",
+       "aliases": [
+        "EUR/USD"
+       ]
+      },
+      {
+       "id": "GBPUSD",
+       "name": "British pound / US dollar",
+       "asset_class": "fx",
+       "quote_ccy": "USD",
+       "session": "24h_weekdays",
+       "aliases": [
+        "GBP/USD"
+       ]
+      },
+      {
+       "id": "XAUUSD",
+       "name": "Gold",
+       "asset_class": "metal",
+       "quote_ccy": "USD",
+       "session": "24h_weekdays",
+       "aliases": [
+        "GOLD",
+        "XAU"
+       ]
+      },
+      {
+       "id": "XAGUSD",
+       "name": "Silver",
+       "asset_class": "metal",
+       "quote_ccy": "USD",
+       "session": "24h_weekdays",
+       "aliases": [
+        "SILVER",
+        "XAG"
+       ]
+      }
+     ],
+     "count": 6,
+     "stocks": "any US ticker resolves by symbol"
+    },
+    "meta": {
+     "cache_ttl_s": 86400,
+     "computed_with": "synthetic"
+    },
+    "synthetic": true
+   }
+  }
+ ]
+}

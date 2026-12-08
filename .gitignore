@@ -5,7 +5,11 @@ node_modules/
 notebooks/.env
 notebooks/.venv/
 notebooks/.ipynb_checkpoints/
-terminal/.env
-terminal/node_modules/
 .DS_Store
 
+examples/.env
+**/__pycache__/
+.pytest_cache/
+examples/**/node_modules/
+examples/**/dist/
+paper_audit.jsonl

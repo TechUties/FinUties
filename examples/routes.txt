@@ -1,0 +1,26 @@
+# Every API path the examples call. tools/validate-examples.mjs checks that the examples use only
+# these paths and that each one is used. Before an export, every path is also checked against the
+# API's route classes: only public routes and routes a free account key can read are allowed.
+
+# No key needed
+/
+/health
+/api/v1/status/p0
+/api/v1/recipes
+/api/v1/resources
+/api/v1/knowledge/glossary
+/api/v2/brief
+/api/v2/instruments
+/api/v2/explain/{code}
+
+# A free account key
+/api/v1/auth/me
+/api/v1/cftc/legacy_futures-facts
+/api/v1/calendar/economic/events
+/api/v1/economics/bls-series
+/api/v1/economics/eia-series
+/api/v1/holdings/top-companies
+/api/v1/rates/treasury-yield-series
+/mcp/jsonrpc
+
+# Paths that contain "no-such-" are deliberate typos in the error-handling examples (they return 404).

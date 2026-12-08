@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Account, billing or data access
+    url: https://www.finuties.com
+    about: Questions about your FinUties account, your plan, invoices or access to data are answered on finuties.com, not on GitHub.
+  - name: Terminal
+    url: https://terminal.finuties.com
+    about: The FinUties Terminal is hosted at terminal.finuties.com and is not part of this repository.
+  - name: Security problem
+    url: https://github.com/TechUties/FinUties/security/policy
+    about: Please report security problems privately. Do not open a public issue.

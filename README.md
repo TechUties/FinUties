@@ -1,151 +1,94 @@
 # FinUties
 
-Public-market data for you — one governed REST and MCP contract over filings, ownership, equities, positioning, rates, economics, calendar, and pipeline health, with published freshness.
+Public-market data for you: one REST and MCP API over filings, ownership, equities, positioning, rates, economics and calendar data.
 
-This repo is the **community Terminal** (customizable UI + updateable cards) and example notebooks. The hosted product is at [www.finuties.com](https://www.finuties.com) (API: [data.finuties.com](https://data.finuties.com), Terminal: [terminal.finuties.com](https://terminal.finuties.com)).
+This repository is the open part of FinUties. It holds **examples** that show how to work with the API: basics, API clients, statistics, mathematics and a paper-only trading backend. The hosted product is at [www.finuties.com](https://www.finuties.com) (API: [data.finuties.com](https://data.finuties.com), Terminal: [terminal.finuties.com](https://terminal.finuties.com)).
 
-Developed by TechUties. **Not a broker. Not investment advice.**
+**Not a broker. Not investment advice.**
 
-## Local run + health check
+| Folder | What it is |
+| --- | --- |
+| `examples/` | Small, readable examples in Python, JavaScript/TypeScript and curl. See the overview below. |
+| `tools/` | Checks for notebooks and examples (no secrets, documented routes only, disclaimer present). |
+| `tests/` | Offline tests for the examples. They use synthetic data and never need a key. |
 
-This repo is the **community client** — not ingest, collectors, or the hosted platform. A fresh clone should look like this:
+## Start without a key, then get a free key
 
-**Requirements:** Node **22.12+** and npm **9.6.5+** (see `terminal/package.json` `engines`). GitHub Actions CI uses Node 22.
+You can start without a key: [`examples/00-basics/00_start_without_a_key.ipynb`](examples/00-basics/00_start_without_a_key.ipynb) shows what the API is, how fresh the data is, the recipes, resources, glossary and a plain-language overview of a few markets.
 
-```bash
-git clone https://github.com/techuties/finuties.git
-cd finuties/terminal
-npm install
-npm run dev
-```
+For data you need a free account key. Sign-up is currently a waitlist at [finuties.com/register](https://www.finuties.com/register/); when your account is open, copy your `fin_sk_...` key from Settings. A free key reads **raw data**: filings, ownership, equities, positioning, rates, economics and calendar (180 requests per minute, 20,000 per day). Analytics and the analysis assistant are part of paid plans and are not used anywhere in this repository. Details, limits and key safety: [examples/ACCESS.md](examples/ACCESS.md).
 
-| Check | Command | Expected |
-| --- | --- | --- |
-| Dev server | `npm run dev` | [http://localhost:4321](http://localhost:4321) returns HTTP **200** on `/` |
-| Typecheck | `npm run typecheck` | **0** errors (strict `tsc --noEmit`, enforced in CI) |
-| Unit tests | `npm test` | **15/15** pass |
-| Production build | `npm run build` | Writes static site to `terminal/dist/` |
-| Dependency audit | `npm audit` | **0** critical/high (see [terminal/AUDIT.md](terminal/AUDIT.md) for history and re-run steps) |
-| Dev API proxy | `curl -sS -o /dev/null -w "%{http_code}" http://localhost:4321/health` | **200** while `npm run dev` is running |
+Keep your key in an environment variable or a local `.env` file. Never commit it.
 
-**Local dev and CORS:** `https://data.finuties.com` only sends `Access-Control-Allow-Origin` for `https://terminal.finuties.com`, so a browser on `http://localhost:4321` cannot call the API directly. `npm run dev` fixes this with a **Vite proxy**: the app uses **same-origin** (`window.location.origin`) for API calls, and `astro.config.mjs` forwards `/api` and `/health` to the hosted API. The connect page reads config from `<body data-*>` attributes (inline scripts must not use Astro template expressions or `define:vars` with `is:inline`). Optional `PUBLIC_API_ORIGIN=` in `terminal/.env` forces same-origin; unset env in dev also defaults to same-origin. Production `npm run build` still defaults to `https://data.finuties.com` when `PUBLIC_API_ORIGIN` is unset (no allowlist weakening). The hosted Terminal at [terminal.finuties.com](https://terminal.finuties.com) does not need this proxy.
+## Terminal
 
-**API key (hosted API):**
+The FinUties Terminal lives at [terminal.finuties.com](https://terminal.finuties.com).
 
-1. Request a **sandbox key** (~72 hours):
+This repository no longer carries a community copy of the Terminal. The snapshot that was here until 8 December 2026 is still in the history of this repository, but it is not maintained and gets no updates or fixes.
+
+## Examples
+
+Python 3.12 or Node 22. Every example reads your key from `FINUTIES_API_KEY` and, optionally, the API address from `FINUTIES_API_BASE` (default `https://data.finuties.com`). The first notebook needs no key; a free account key is enough for all the others.
 
 ```bash
-curl -sS -X POST https://data.finuties.com/api/v1/auth/sandbox
+pip install -r examples/requirements.txt
+jupyter lab examples/00-basics/00_start_without_a_key.ipynb   # no key needed
+export FINUTIES_API_KEY=fin_sk_...        # or: cp examples/.env.example examples/.env
+python examples/00-basics/connect.py
 ```
 
-2. Open [http://localhost:4321](http://localhost:4321) (connect page), paste the `fin_sk_...` key, and continue to the dashboard.
+Without a key and without network, `FINUTIES_MODE=fixtures` runs every notebook and script on synthetic sample answers from [`examples/_fixtures/`](examples/_fixtures/). Where each dataset comes from and how to credit it: [examples/SOURCES.md](examples/SOURCES.md).
 
-Optional: verify the dev proxy without the browser:
+| Folder | What you learn |
+| --- | --- |
+| [`examples/_shared/`](examples/_shared/) | A tiny Python and JavaScript client: key from the environment, retries, clear errors, paging. |
+| [`examples/00-basics/`](examples/00-basics/) | Start without a key, check your key, first request, paging, errors and rate limits (Python, JavaScript, curl, two notebooks). |
+| [`examples/01-api-clients/`](examples/01-api-clients/) | Calling the API from Python, TypeScript and curl, and connecting an MCP client. |
+| [`examples/02-statistics/`](examples/02-statistics/) | Returns and volatility (rolling, EWMA), z-scores, rolling correlation, bootstrap confidence intervals, plus five study notebooks. |
+| [`examples/03-mathematics/`](examples/03-mathematics/) | Simple vs log returns, compounding, annualising, drawdown, Sharpe and Sortino with their pitfalls, multiple testing, Monte Carlo paths, time zones and DST. |
+| [`examples/04-trading-backend/`](examples/04-trading-backend/) | Paper only: order model, order state machine, paper broker simulator, a minimal loop with a toy rule, audit log. |
+
+Run the offline checks (no key, no network):
 
 ```bash
-# Replace KEY with fin_sk_... from the sandbox response
-curl -sS -H "Authorization: Bearer KEY" http://localhost:4321/api/v1/auth/me | head -c 200
+python -m pip install -r examples/requirements.txt -r examples/requirements-dev.txt
+python -m pytest tests
+node --test tests/js/*.test.mjs
+node tools/validate-examples.mjs
+node tools/validate-notebooks.mjs
+node tools/ci/wording-check.mjs
+FINUTIES_MODE=fixtures python tools/ci/run-notebooks.py
+FINUTIES_MODE=fixtures bash tools/ci/run-scripts.sh
 ```
 
-Keys live in **browser `localStorage`** after connect — the Terminal does not read `FINUTIES_API_KEY` from env. Optional `terminal/.env` overrides **public** build-time settings (`PUBLIC_API_ORIGIN`, `PUBLIC_GITHUB_URL`); see `terminal/.env.example`. **Never commit** `.env` or keys. Notebooks use a separate `notebooks/.env` for `FINUTIES_API_KEY`.
+### Replayable evidence
 
-Full dependency audit notes: [terminal/AUDIT.md](terminal/AUDIT.md).
+Trust here means **rerun the same query**. After each call the examples print one provenance line:
 
-## Download → deploy
-
-Same install path as above — deploy the `terminal/dist/` output from `npm run build` to any static host, or run `npm run dev` locally.
-
-### Login or API key
-
-1. **Login** at [finuties.com](https://www.finuties.com) (account, [public test](https://www.finuties.com/free-public-test/), or Settings) and copy your `fin_sk_...` key, **or**
-2. **Sandbox key** (about 72 hours):
-
-```bash
-curl -sS -X POST https://data.finuties.com/api/v1/auth/sandbox
-```
-
-Paste the key on the Terminal connect page. The community app uses API-key auth in the browser; account login lives on finuties.com.
-
-Free public-test keys are **P0 data + MCP only** — not analytics packs and not a paid assistant.
-
-### Point at another API (optional)
-
-```bash
-cp .env.example .env
-# PUBLIC_API_ORIGIN=https://data.finuties.com
-```
-
-Leave `PUBLIC_API_ORIGIN` unset to keep the hosted default.
-
-### Cards
-
-Dashboard cards register through `src/lib/card-registry.ts` (`registerCard`). Keep `type` ids stable so saved layouts keep working. Add or edit a module under `src/lib/cards/`.
-
-Card and section renderers build HTML with template strings, so two shared helpers are mandatory:
-
-- `escapeHtml(value)` from `src/lib/html.ts` for every API value you interpolate. Do not add a local `e()`/`esc()` copy; `esc` exported from `explore/layout.ts` and `view-renderers.ts` is the same function under its old name.
-- `toItems<T>(payload)` from `src/lib/html.ts` unwraps `[...]`, `{ items: [...] }` or `{ data: [...] }` and always returns an array.
-- Number and date formatting that more than one card needs goes into `src/lib/format.ts` (`formatShares`, `timeAgo`), with a unit test in `tests/`.
-
-Before you open a PR run `npm run check` (typecheck + tests + build). The typecheck is strict and CI fails on the first type error.
+1. HTTP method and path (and query parameters)
+2. Pull time (UTC) and any `as_of` / `generated_at` field the response returns
+3. Row count; an empty or partial result is named, not smoothed
+4. Source when the response names one (for example CFTC, BLS, SEC 13F), or `synthetic fixture` in fixture mode
 
 ## Status
 
-Honest snapshot — this is a **community client**, not the open-sourced platform.
-
 | What | State |
 | --- | --- |
-| **Try it** | Clone → `cd terminal && npm install && npm run dev` → sandbox key or account key on connect page (Node 22.12+). |
-| **Community Terminal** | Open subset of the hosted app. Same `fin_sk_...` key. |
-| **Explore labels** | Conflict, climate, sanctions, and maritime are labeled **(research)** — visible, not a commercial P0 offer. |
-| **CI** | GitHub Actions on push/PR to `main`: notebook static validation + Terminal typecheck, unit tests and build. Branch protection is not enabled. |
-| **Not in this repo** | Ingest, collectors, API server, analytics node, trading, ops runbooks. Point the client at the hosted API. |
-| **Not in this client** | Data-ops `/admin` and Workbench `/analyze` stay on the hosted Terminal (`terminal.finuties.com`). This tree does not ship those routes. |
+| **Terminal** | Hosted at [terminal.finuties.com](https://terminal.finuties.com). Not in this repository. |
+| **Examples** | Educational. In CI every notebook and script runs on synthetic fixtures, without a key or network. |
+| **CI** | GitHub Actions on every push and pull request: a secrets scan; the example checks (routes, wording, notebooks, offline tests); a check that the Terminal stays hosted at terminal.finuties.com. |
+| **Not in this repository** | The FinUties platform itself: data collection, API server, analytics, and the Terminal. Point the examples at the hosted API. |
 
-Open draft PRs from the Cursor bot (endpoint source suggestions) are triaged separately — they are not merged by default.
+## Support
 
-## Optional: notebooks
+Support in this repository is best effort: we aim to answer issues within a week. Questions about your account, plan, billing or data access go to [finuties.com](https://www.finuties.com), not GitHub. Security problems: see [SECURITY.md](SECURITY.md). How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md). Code of conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
-Python 3.12. Same key as the Terminal.
+## Licence
 
-```bash
-python3.12 -m pip install -r notebooks/requirements.txt
-cp notebooks/.env.example notebooks/.env   # FINUTIES_API_KEY=fin_sk_...
-jupyter lab notebooks/00_start_here.ipynb
-```
+Apache License 2.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE). Contributions are accepted under the same licence with a DCO sign-off (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
-| Notebook | What it does | Live endpoint |
-| --- | --- | --- |
-| `notebooks/00_start_here.ipynb` | Key check, `/health`, `/api/v1/status/p0`, recipes, one query | `/health`, `/api/v1/status/p0`, `/api/v1/recipes`, `/api/v1/cftc/legacy_futures-facts` |
-| `notebooks/money_flow/latest_cot_data_example.ipynb` | Wheat COT net positioning and 26-week z-score | `/api/v1/cftc/legacy_futures-facts` |
-| `notebooks/commodities/commodities_snapshot_baseline.ipynb` | Brent price, returns, 12-month vol | `/api/v1/development/wb-commodity-prices` |
-| `notebooks/macro_indicators/macro_series_baseline.ipynb` | CPI-U EWMA and 12-month change | `/api/v1/data/economic/bls` |
-| `notebooks/equity_flows/equity_flow_baseline.ipynb` | 13F top-company concentration | `/api/v1/holdings/top-companies` |
-| `notebooks/risk_models/volatility_regime_baseline.ipynb` | Crypto 24h risk snapshot | `/api/v1/data/crypto/prices` |
+---
 
-`/api/v1/data/commodities/prices` and `/api/v1/data/macro/series` are not live routes (404). The notebooks above use endpoints that returned 200 when checked.
+FinUties is a product of [TechUties](https://www.techuties.com). [finuties.com](https://www.finuties.com)
 
-`commodities_snapshot_baseline` and `volatility_regime_baseline` are research notebooks (World Bank commodity prices; crypto 24h). They are not P0 commercial SLOs. Empty or partial pulls should be named, not smoothed.
-
-## Replayable evidence
-
-Research trust here is **rerun the same query**, not a logo wall. After each live call, print:
-
-1. HTTP method + path (and query params)
-2. Pull timestamp (UTC) and any `as_of` / `generated_at` the payload returns
-3. Row count — say empty or partial instead of inventing values
-4. Source family if the payload names one (e.g. CFTC, BLS, SEC 13F)
-
-That is the public-repo analog of a `## Try this query` block. A key is required (sandbox ~72 hours, or a public-test / account key). Public-test keys are **P0 data + MCP only** — not news, not analytics packs, not a hosted assistant.
-
-This repo does **not** prove customers, freshness SLOs, or ingest health. We do not publish partner logos or citeable usage metrics from here.
-
-## This directory
-
-This folder **is** the public GitHub working tree (`techuties/finuties`). Public work lives here: `terminal/` and `notebooks/`. If this checkout is `finuties-public/` inside the private monorepo: the hosted Terminal is `../edge/terminal/` (different app; do not merge blindly). The private tree gitignores `finuties-public/` on purpose.
-
-## Notes
-
-- MIT License (see `LICENSE`).
-- Keep keys in local `.env` files. Never commit them.
-- `tools/validate-notebooks.mjs` rejects secrets and empty code cells.
+FinUties and TechUties names and logos are trademarks of TechUties and are not covered by the licence.
