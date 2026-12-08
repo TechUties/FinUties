@@ -1,0 +1,8 @@
+# Reviewed exceptions for tools/ci/boundary-check.mjs (the only way to clear a finding).
+# One line per finding:   <file path> | <rule id> | <exact text on that line> | <reason>
+#   file path   exact, relative to the repository root, no globs
+#   rule id     the id the check reports (private-ip, api-key, aws-key, private-key, admin-path,
+#               promise-wording; env-file and key-file are never cleared)
+#   exact text  a piece of the flagged line, at least 8 characters, that must still be on it
+#   reason      why it is harmless, at least 10 characters
+# Lines that clear nothing fail the check (stale). Changes to this file are reviewed like code.

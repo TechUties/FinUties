@@ -1,8 +1,11 @@
 # Continuous integration for the public FinUties repository.
 #
-# Policy: only `terminal` and `secrets` block a merge (they are the required
-# checks in the "main" ruleset). Every other job is advisory: it shows red and
-# lists its findings in the run summary, and the findings are worked on later.
+# Policy: `no-terminal`, `secrets`, `metadata`, `examples` and `boundary` are
+# meant to be the required checks of the "main" ruleset. `terminal` runs the
+# same check as `no-terminal` and stays until the ruleset requires `no-terminal`
+# instead (so the currently required check never goes missing). `quality` and
+# `supply-chain` are advisory: they show red and list their findings in the run
+# summary, and the findings are worked on later.
 #
 # No repository secrets are used. The default token is read-only.
 
@@ -23,8 +26,24 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # Required check (ruleset). The Terminal is hosted at terminal.finuties.com and is no longer
-  # part of this repository (retired 2026-12-08). The job keeps its name and checks that it stays so.
+  # The Terminal is hosted at terminal.finuties.com and is no longer part of this repository
+  # (retired 2026-12-08). `no-terminal` checks that it stays so.
+  no-terminal:
+    name: no-terminal
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - name: Terminal is hosted at terminal.finuties.com, not in this repository
+        run: node tools/ci/terminal-hosted-check.mjs
+
+  # Old name of the same check. The ruleset requires it today; remove this job once the ruleset
+  # requires `no-terminal` instead.
   terminal:
     name: terminal
     runs-on: ubuntu-latest
@@ -59,6 +78,24 @@ jobs:
           PUSH_AFTER: ${{ github.sha }}
         run: bash tools/ci/scan-secrets.sh "$RUNNER_TEMP/bin/gitleaks"
 
+  # Who wrote the new commits, and what their messages and the PR text say (no secrets needed).
+  metadata:
+    name: metadata
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - name: Self-test of the metadata check
+        run: node --test tools/ci/test/metadata-check.test.mjs
+      - name: Commit authors, commit messages, PR title and body
+        run: node tools/ci/metadata-check.mjs
+
   quality:
     name: quality (advisory)
     runs-on: ubuntu-latest
@@ -86,7 +123,7 @@ jobs:
   # Offline layer for the examples: no key, no network, no repository secrets.
   # FINUTIES_MODE=fixtures makes the shared clients answer from examples/_fixtures (synthetic data).
   examples:
-    name: examples (advisory)
+    name: examples
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -163,12 +200,13 @@ jobs:
           bash tools/ci/pip-audit-all.sh
       - name: Dependency review (new high or critical)
         if: ${{ !cancelled() && github.event_name == 'pull_request' }}
-        uses: actions/dependency-review-action@v4
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1 (Node 24)
         with:
           fail-on-severity: high
 
+  # Exceptions only through tools/ci/boundary-exceptions.txt (reviewed); no inline markers.
   boundary:
-    name: boundary (advisory)
+    name: boundary
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -178,5 +216,7 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: "22"
+      - name: Self-test of the boundary check
+        run: node --test tools/ci/test/boundary-check.test.mjs
       - name: Public boundary check
         run: node tools/ci/boundary-check.mjs

@@ -1,0 +1,12 @@
+# gitleaks configuration for this repository: the default rules plus the FinUties API key format.
+# Used by the `secrets` check (tools/ci/scan-secrets.sh) and the weekly scan.
+title = "FinUties public repository"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "finuties-api-key"
+description = "FinUties API key"
+regex = '''\bfin_sk_[A-Za-z0-9_-]{16,}'''
+keywords = ["fin_sk_"]

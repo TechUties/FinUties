@@ -81,7 +81,7 @@ Trust here means **rerun the same query**. After each call the examples print on
 
 ## Support
 
-Support in this repository is best effort: we aim to answer issues within a week. Questions about your account, plan, billing or data access go to [finuties.com](https://www.finuties.com), not GitHub. Security problems: see [SECURITY.md](SECURITY.md). How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md). Code of conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+Contact: hello@finuties.com. Support in this repository is best effort: we aim to answer issues within a week. Questions about your account, plan, billing or data access go to [finuties.com](https://www.finuties.com), not GitHub. Security problems: see [SECURITY.md](SECURITY.md). How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md). Code of conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## Licence
 

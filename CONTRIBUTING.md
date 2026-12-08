@@ -55,6 +55,10 @@ By signing off you certify the DCO: you wrote the change or have the right to su
 
 Our maintainers review your pull request here. Accepted changes are merged through our release process, which may land your change in a TechUties pull request that keeps you as co-author. We will link it from your pull request.
 
+## Contact
+
+Questions about contributing that do not fit an issue: hello@finuties.com.
+
 ## Security problems
 
 Please do not report security issues in public. See [SECURITY.md](SECURITY.md) or write to security@finuties.com.
