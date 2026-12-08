@@ -1,0 +1,11 @@
+# Author and committer e-mails allowed on new commits (one JavaScript regular expression per line,
+# case-insensitive, matched against the whole address). Read by tools/ci/metadata-check.mjs.
+# Personal addresses are never added here: contributors use their GitHub noreply address
+# (GitHub settings: Emails, "Keep my email addresses private").
+
+# GitHub noreply addresses of accounts and bots, e.g. 12345+name@users.noreply.github.com
+^([0-9]+\+)?[A-Za-z0-9-]+(\[bot\])?@users\.noreply\.github\.com$
+# GitHub's own committer for merges and edits made on github.com
+^noreply@github\.com$
+# Dependabot's sign-off address
+^support@github\.com$
