@@ -84,19 +84,20 @@ def months(start: date, end: date) -> list[date]:
 # -- raw data routes (need a key live) -------------------------------------------------------
 
 def cftc() -> None:
+    # Contract counts stay below 100,000 (five digits): synthetic numbers, kept small on purpose.
     rng = random.Random(11)
     items = []
-    for contract, weeks, base in (("WHEAT-SRW - CHICAGO BOARD OF TRADE", 160, 20_000),
-                                  ("WHEAT-HRW - CHICAGO BOARD OF TRADE", 90, 5_000)):
+    for contract, weeks, base in (("WHEAT-SRW - CHICAGO BOARD OF TRADE", 160, 2_000),
+                                  ("WHEAT-HRW - CHICAGO BOARD OF TRADE", 90, 500)):
         net, day = base, END - timedelta(days=(END.weekday() - 1) % 7)   # last Tuesday
         rows = []
         for _ in range(weeks):
-            net = base + 0.9 * (net - base) + rng.gauss(0, 9_000)
-            long_ = int(110_000 + rng.gauss(0, 6_000) + max(net, 0))
+            net = base + 0.9 * (net - base) + rng.gauss(0, 900)
+            long_ = int(11_000 + rng.gauss(0, 600) + max(net, 0))
             short = int(long_ - net)
             rows.append({"commodity_name": "WHEAT", "contract_market_name": contract,
                          "report_date_as_yyyy_mm_dd": day.isoformat(),
-                         "open_interest_all": long_ + short + int(rng.uniform(150_000, 200_000)),
+                         "open_interest_all": long_ + short + int(rng.uniform(15_000, 20_000)),
                          "noncomm_positions_long_all": long_, "noncomm_positions_short_all": short})
             day -= timedelta(days=7)
         items += rows
