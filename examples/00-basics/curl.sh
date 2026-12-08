@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+# finuties-example:
+#   question: How do I make the basic calls with curl alone?
+#   routes: /health, /api/v1/auth/me, /api/v1/cftc/legacy_futures-facts, /api/v1/economics/bls-series
+#   key: free
+#   level: beginner
+#   runtime: live only
 # The basics with curl. Needs FINUTIES_API_KEY in the environment.
 #   bash examples/00-basics/curl.sh
 set -euo pipefail

@@ -1,3 +1,9 @@
+# finuties-example:
+#   question: Why do Sharpe and Sortino ratios mislead after many tests?
+#   routes: none
+#   key: none
+#   level: advanced
+#   runtime: under 1 s
 """Sharpe and Sortino ratios, their pitfalls, and why testing many ideas inflates the best one.
 
     python examples/03-mathematics/ratios.py

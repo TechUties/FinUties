@@ -1,3 +1,10 @@
+// finuties-example:
+//   question: How do I call the API from TypeScript with typed rows?
+//   routes: /api/v1/rates/treasury-yield-series
+//   key: free
+//   level: beginner
+//   runtime: live only
+
 // Calling the API from TypeScript with the built-in fetch (Node 22).
 //
 //   cd examples/01-api-clients/typescript

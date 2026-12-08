@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+# finuties-example:
+#   question: How do I filter rows, pick fields and sort with curl?
+#   routes: /api/v1/rates/treasury-yield-series, /api/v1/calendar/economic/events
+#   key: free
+#   level: beginner
+#   runtime: live only
 # Calling the API with curl. Needs FINUTIES_API_KEY in the environment.
 #   bash examples/01-api-clients/curl/requests.sh
 set -euo pipefail

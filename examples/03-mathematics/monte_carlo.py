@@ -1,3 +1,9 @@
+# finuties-example:
+#   question: What range of outcomes does a simple random price model produce?
+#   routes: none
+#   key: none
+#   level: intermediate
+#   runtime: under 1 s
 """Monte Carlo price paths with geometric Brownian motion (GBM).
 
     python examples/03-mathematics/monte_carlo.py

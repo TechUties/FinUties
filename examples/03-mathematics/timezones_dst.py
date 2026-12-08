@@ -1,3 +1,9 @@
+# finuties-example:
+#   question: How do I line up markets across time zones and daylight saving time?
+#   routes: none
+#   key: none
+#   level: intermediate
+#   runtime: under 1 s
 """Time zones and daylight saving time (DST) when aligning series from different markets.
 
     python examples/03-mathematics/timezones_dst.py

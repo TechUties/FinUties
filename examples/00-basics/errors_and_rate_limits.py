@@ -1,3 +1,9 @@
+# finuties-example:
+#   question: What happens when a path is wrong or I reach the rate limit?
+#   routes: /api/v1/cftc/legacy_futures-facts, /api/v1/auth/me
+#   key: free
+#   level: beginner
+#   runtime: under 1 s
 """Step 4: errors and rate limits.
 
 What the shared client does for you, and what you see when something is wrong:

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Checks the rules for examples/ (see examples/README.md). Run from the repository root:
+// Checks the rules for examples/ and quickstart/ (see examples/README.md). Run from the repository root:
 //   node tools/validate-examples.mjs
 // Exit code 0 = all rules pass, 1 = at least one problem (each one is printed).
 import { readdir, readFile, stat } from "node:fs/promises";
@@ -7,6 +7,7 @@ import { join, relative, extname, basename } from "node:path";
 
 const ROOT = process.cwd();
 const EX = join(ROOT, "examples");
+const QS = join(ROOT, "quickstart");
 const DISCLAIMER = "Educational example. FinUties is not a broker and does not give investment advice.";
 const TEXT_EXT = new Set([".py", ".mjs", ".js", ".ts", ".sh", ".md", ".ipynb", ".json", ".txt", ".example", ".yml", ".yaml"]);
 const DATA_EXT = new Set([".csv", ".tsv", ".parquet", ".feather", ".xlsx", ".xls", ".db", ".sqlite", ".pkl", ".pickle", ".h5", ".npz", ".npy", ".zip", ".gz"]);
@@ -51,7 +52,9 @@ const allowedRoutes = new Set(
   (await readFile(join(EX, "routes.txt"), "utf8")).split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#")),
 );
 const usedRoutes = new Set();
-const files = await walk(EX);
+const files = [...(await walk(EX)), ...(await walk(QS))];
+// "$BASE/api/..." and "${BASE}/api/..." (curl, template strings): the variable is not part of the path.
+const pathText = (text) => text.replace(/\$\{?[A-Za-z_][A-Za-z0-9_]*\}?(?=\/)/g, " ");
 
 for (const file of files) {
   const name = basename(file);
@@ -77,7 +80,7 @@ for (const file of files) {
   }
 
   if (name !== "routes.txt" && name !== "package-lock.json") {
-    for (const m of text.matchAll(ROUTE_RE)) {
+    for (const m of pathText(text).matchAll(ROUTE_RE)) {
       const route = cleanRoute(m[0]);
       if (route.includes("no-such-")) continue;
       if (!allowedRoutes.has(route)) fail(file, `route ${route} is not listed in examples/routes.txt`);

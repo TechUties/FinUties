@@ -1,3 +1,9 @@
+# finuties-example:
+#   question: How does rolling volatility compare with EWMA volatility on Brent?
+#   routes: /api/v1/economics/eia-series
+#   key: free
+#   level: intermediate
+#   runtime: under 1 s
 """Rolling and EWMA volatility of one daily series' log returns.
 
     python examples/02-statistics/volatility.py               # Brent spot price (EIA PET.RBRTE.D)

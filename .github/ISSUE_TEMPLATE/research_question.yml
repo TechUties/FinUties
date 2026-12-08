@@ -1,0 +1,41 @@
+name: Research question
+description: A question you would like answered from public market data.
+labels: ["research question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Research questions are about what public data shows, not about what to trade.
+        We turn the ones that fit into examples and link them here.
+        Please do not paste API keys or personal data.
+  - type: input
+    id: question
+    attributes:
+      label: Your question
+      placeholder: "How stable is the Brent/WTI correlation over time?"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: What you would learn from the answer, and what result would change your mind.
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Data and period
+      description: Which public datasets could answer it (filings, ownership, positioning, rates, economics, calendars) and which period.
+  - type: textarea
+    id: prior
+    attributes:
+      label: What you already know
+      description: Papers, links or your own first results, if any.
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Before you send
+      options:
+        - label: The question asks what the data shows, not what to trade.
+          required: true

@@ -1,3 +1,9 @@
+# finuties-example:
+#   question: Which tools does the FinUties MCP server offer an AI assistant?
+#   routes: /mcp/jsonrpc
+#   key: free
+#   level: intermediate
+#   runtime: live only
 """List the MCP tools FinUties offers (JSON-RPC 2.0 over HTTPS, standard library only).
 
 Route: POST /mcp/jsonrpc  {"method": "tools/list"}

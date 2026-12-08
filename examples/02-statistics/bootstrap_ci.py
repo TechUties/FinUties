@@ -1,3 +1,9 @@
+# finuties-example:
+#   question: How sure can we be about the mean return and the volatility of a price series?
+#   routes: /api/v1/economics/eia-series
+#   key: free
+#   level: advanced
+#   runtime: about 2 s
 """Bootstrap confidence intervals for the mean daily log return and the annualised volatility.
 
     python examples/02-statistics/bootstrap_ci.py               # Brent spot price
