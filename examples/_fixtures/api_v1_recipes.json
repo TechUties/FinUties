@@ -1,0 +1,51 @@
+{
+ "synthetic": true,
+ "about": "Synthetic fixture for offline runs (FINUTIES_MODE=fixtures). Generated numbers, not real data.",
+ "responses": [
+  {
+   "status": 200,
+   "body": {
+    "base": "/api/v1",
+    "count": 5,
+    "synthetic": true,
+    "recipes": [
+     {
+      "id": "cot-wheat",
+      "source": "builtin",
+      "title": "Weekly wheat positioning",
+      "job": "Show the weekly wheat positioning.",
+      "path": "/api/v1/cftc/legacy_futures-facts?commodity=WHEAT"
+     },
+     {
+      "id": "cpi-level",
+      "source": "builtin",
+      "title": "US consumer prices",
+      "job": "Show the us consumer prices.",
+      "path": "/api/v1/economics/bls-series?series_id=CUSR0000SA0"
+     },
+     {
+      "id": "brent-daily",
+      "source": "builtin",
+      "title": "Brent spot price",
+      "job": "Show the brent spot price.",
+      "path": "/api/v1/economics/eia-series?series_id=PET.RBRTE.D"
+     },
+     {
+      "id": "top-holdings",
+      "source": "builtin",
+      "title": "Most held companies in 13F filings",
+      "job": "Show the most held companies in 13f filings.",
+      "path": "/api/v1/holdings/top-companies?limit=20"
+     },
+     {
+      "id": "avg-rates",
+      "source": "builtin",
+      "title": "Average interest rates on Treasury debt",
+      "job": "Show the average interest rates on treasury debt.",
+      "path": "/api/v1/rates/treasury-yield-series?limit=24"
+     }
+    ]
+   }
+  }
+ ]
+}

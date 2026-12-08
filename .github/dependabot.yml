@@ -1,7 +1,7 @@
 version: 2
 updates:
   - package-ecosystem: npm
-    directory: /terminal
+    directory: /examples/01-api-clients/typescript
     schedule:
       interval: monthly
     open-pull-requests-limit: 5

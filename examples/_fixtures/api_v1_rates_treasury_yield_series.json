@@ -1,0 +1,72 @@
+{
+ "synthetic": true,
+ "about": "Synthetic fixture for offline runs (FINUTIES_MODE=fixtures). Generated numbers, not real data.",
+ "responses": [
+  {
+   "status": 200,
+   "body": {
+    "domain": "rates",
+    "resource": "treasury-yield-series",
+    "total": 48,
+    "limit": 48,
+    "offset": 0,
+    "items": [
+     {"series_id": "treasury_avg_interest_rates_Treasury_Notes", "period": "2026-10-01", "value": 2.946, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Bills", "period": "2026-10-01", "value": 4.237, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Notes", "period": "2026-09-01", "value": 2.871, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Bills", "period": "2026-09-01", "value": 4.237, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Notes", "period": "2026-08-01", "value": 2.826, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Bills", "period": "2026-08-01", "value": 4.265, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Notes", "period": "2026-07-01", "value": 2.855, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Bills", "period": "2026-07-01", "value": 4.16, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Notes", "period": "2026-06-01", "value": 2.939, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Bills", "period": "2026-06-01", "value": 4.138, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Notes", "period": "2026-05-01", "value": 2.964, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Bills", "period": "2026-05-01", "value": 4.076, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Notes", "period": "2026-04-01", "value": 2.987, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Bills", "period": "2026-04-01", "value": 4.054, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Notes", "period": "2026-03-01", "value": 2.879, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Bills", "period": "2026-03-01", "value": 4.105, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Notes", "period": "2026-02-01", "value": 2.886, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Bills", "period": "2026-02-01", "value": 4.054, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Notes", "period": "2026-01-01", "value": 2.919, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Bills", "period": "2026-01-01", "value": 4.029, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Notes", "period": "2025-12-01", "value": 2.873, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Bills", "period": "2025-12-01", "value": 4.018, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Notes", "period": "2025-11-01", "value": 2.844, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Bills", "period": "2025-11-01", "value": 4.063, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Notes", "period": "2025-10-01", "value": 2.812, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Bills", "period": "2025-10-01", "value": 4.135, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Notes", "period": "2025-09-01", "value": 2.749, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Bills", "period": "2025-09-01", "value": 4.162, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Notes", "period": "2025-08-01", "value": 2.832, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Bills", "period": "2025-08-01", "value": 4.174, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Notes", "period": "2025-07-01", "value": 2.746, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Bills", "period": "2025-07-01", "value": 4.25, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Notes", "period": "2025-06-01", "value": 2.776, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Bills", "period": "2025-06-01", "value": 4.345, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Notes", "period": "2025-05-01", "value": 2.864, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Bills", "period": "2025-05-01", "value": 4.349, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Notes", "period": "2025-04-01", "value": 2.872, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Bills", "period": "2025-04-01", "value": 4.284, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Notes", "period": "2025-03-01", "value": 2.827, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Bills", "period": "2025-03-01", "value": 4.293, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Notes", "period": "2025-02-01", "value": 2.833, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Bills", "period": "2025-02-01", "value": 4.232, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Notes", "period": "2025-01-01", "value": 2.949, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Bills", "period": "2025-01-01", "value": 4.212, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Notes", "period": "2024-12-01", "value": 3.031, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Bills", "period": "2024-12-01", "value": 4.177, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Notes", "period": "2024-11-01", "value": 2.973, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"},
+     {"series_id": "treasury_avg_interest_rates_Treasury_Bills", "period": "2024-11-01", "value": 4.139, "unit": "percent", "frequency": "monthly", "title": "Average interest rate (synthetic)"}
+    ],
+    "cached": false,
+    "synthetic": true
+   },
+   "headers": {
+    "X-RateLimit-Limit": "180",
+    "X-RateLimit-Remaining": "179"
+   }
+  }
+ ]
+}

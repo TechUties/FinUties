@@ -1,0 +1,73 @@
+{
+ "synthetic": true,
+ "about": "Synthetic fixture for offline runs (FINUTIES_MODE=fixtures). Generated numbers, not real data.",
+ "responses": [
+  {
+   "status": 200,
+   "body": {
+    "schema": "brief.v1",
+    "generated_at": "2026-11-27T07:00:00Z",
+    "as_of": "2026-11-27T06:00:00Z",
+    "freshness": "fresh",
+    "lang": "en",
+    "refusal": null,
+    "why": [
+     {
+      "code": "quiet_session",
+      "kind": "info",
+      "text": "A quiet session so far."
+     }
+    ],
+    "data": {
+     "headline": "A quiet start across your markets.",
+     "markets": [
+      {
+       "instrument": "US500",
+       "name": "US 500",
+       "trend": "sideways",
+       "volatility": "normal",
+       "freshness": "fresh",
+       "typical_day_move_pct": 0.9,
+       "sentence": "US 500 is moving sideways; price moves are about as large as usual."
+      },
+      {
+       "instrument": "GER40",
+       "name": "Germany 40",
+       "trend": "rising",
+       "volatility": "calm",
+       "freshness": "fresh",
+       "typical_day_move_pct": 0.8,
+       "sentence": "Germany 40 has been rising; price moves are smaller than usual."
+      },
+      {
+       "instrument": "EURUSD",
+       "name": "Euro / US dollar",
+       "trend": "sideways",
+       "volatility": "calm",
+       "freshness": "fresh",
+       "typical_day_move_pct": 0.4,
+       "sentence": "Euro / US dollar is moving sideways; price moves are smaller than usual."
+      },
+      {
+       "instrument": "XAUUSD",
+       "name": "Gold",
+       "trend": "rising",
+       "volatility": "normal",
+       "freshness": "fresh",
+       "typical_day_move_pct": 1.1,
+       "sentence": "Gold has been rising; price moves are about as large as usual."
+      }
+     ],
+     "watch": [
+      "Scheduled releases are not yet in this brief."
+     ]
+    },
+    "meta": {
+     "cache_ttl_s": 900,
+     "computed_with": "synthetic"
+    },
+    "synthetic": true
+   }
+  }
+ ]
+}

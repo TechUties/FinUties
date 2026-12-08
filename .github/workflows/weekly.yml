@@ -38,11 +38,12 @@ jobs:
           run() { local name="$1"; shift; echo "::group::$name"; "$@"; local rc=$?; echo "::endgroup::"; result[$name]=$([ $rc -eq 0 ] && echo pass || echo "flag"); }
 
           run "secrets (full history)" env EVENT=schedule bash tools/ci/scan-secrets.sh "$RUNNER_TEMP/bin/gitleaks"
-          run "npm audit" npm --prefix terminal audit --audit-level=high
+          run "npm audit" npm --prefix examples/01-api-clients/typescript audit --audit-level=high
           run "pip-audit" bash tools/ci/pip-audit-all.sh
           run "boundary" node tools/ci/boundary-check.mjs
           run "notebook outputs" node tools/ci/notebook-outputs-check.mjs
           run "relative links" node tools/ci/md-links-check.mjs
+          run "wording" node tools/ci/wording-check.mjs
 
           {
             echo "### Weekly scan $(date -u +%Y-%m-%d)"

@@ -1,0 +1,19 @@
+{
+ "synthetic": true,
+ "about": "Synthetic fixture for offline runs (FINUTIES_MODE=fixtures). Generated numbers, not real data.",
+ "responses": [
+  {
+   "status": 200,
+   "body": {
+    "id": "synthetic-user",
+    "username": "example",
+    "role": "user",
+    "synthetic": true
+   },
+   "headers": {
+    "X-RateLimit-Limit": "180",
+    "X-RateLimit-Remaining": "179"
+   }
+  }
+ ]
+}

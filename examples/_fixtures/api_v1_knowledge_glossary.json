@@ -1,0 +1,26 @@
+{
+ "synthetic": true,
+ "about": "Synthetic fixture for offline runs (FINUTIES_MODE=fixtures). Generated numbers, not real data.",
+ "responses": [
+  {
+   "status": 200,
+   "body": {
+    "notice": "Educational content. Not investment advice.",
+    "knowledge_version": "synthetic",
+    "lang": "en",
+    "count": 8,
+    "synthetic": true,
+    "entries": [
+     {"slug": "annualised-volatility", "title": "Annualised volatility", "collection": "glossary", "summary": "Standard deviation of returns scaled to one year.", "tags": ["basics"], "lang": "en", "reviewed_at": "2026-11-01"},
+     {"slug": "bootstrap", "title": "Bootstrap", "collection": "glossary", "summary": "Resampling the data many times to see how much an estimate could vary.", "tags": ["basics"], "lang": "en", "reviewed_at": "2026-11-01"},
+     {"slug": "cagr", "title": "CAGR", "collection": "glossary", "summary": "The constant yearly growth rate that leads from a start value to an end value.", "tags": ["basics"], "lang": "en", "reviewed_at": "2026-11-01"},
+     {"slug": "drawdown", "title": "Drawdown", "collection": "glossary", "summary": "How far a value is below its running peak.", "tags": ["basics"], "lang": "en", "reviewed_at": "2026-11-01"},
+     {"slug": "ewma", "title": "EWMA", "collection": "glossary", "summary": "An average that gives recent observations more weight.", "tags": ["basics"], "lang": "en", "reviewed_at": "2026-11-01"},
+     {"slug": "log-return", "title": "Log return", "collection": "glossary", "summary": "The natural log of the price ratio; log returns add up over time.", "tags": ["basics"], "lang": "en", "reviewed_at": "2026-11-01"},
+     {"slug": "open-interest", "title": "Open interest", "collection": "glossary", "summary": "The number of futures contracts that are still open.", "tags": ["basics"], "lang": "en", "reviewed_at": "2026-11-01"},
+     {"slug": "z-score", "title": "Z-score", "collection": "glossary", "summary": "How many standard deviations a value is from its mean.", "tags": ["basics"], "lang": "en", "reviewed_at": "2026-11-01"}
+    ]
+   }
+  }
+ ]
+}

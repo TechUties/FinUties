@@ -1,0 +1,45 @@
+{
+ "synthetic": true,
+ "about": "Synthetic fixture for offline runs (FINUTIES_MODE=fixtures). Generated numbers, not real data.",
+ "responses": [
+  {
+   "status": 200,
+   "body": [
+    {"stock_symbol": "SYNA", "company_name": "Synthetic Company A", "sector": "Technology", "total_value": 455829000000.0, "investor_count": 2816},
+    {"stock_symbol": "SYNB", "company_name": "Synthetic Company B", "sector": "Health Care", "total_value": 383277000000.0, "investor_count": 2812},
+    {"stock_symbol": "SYNC", "company_name": "Synthetic Company C", "sector": "Financials", "total_value": 367027000000.0, "investor_count": 2447},
+    {"stock_symbol": "SYND", "company_name": "Synthetic Company D", "sector": "Industrials", "total_value": 319243000000.0, "investor_count": 3029},
+    {"stock_symbol": "SYNE", "company_name": "Synthetic Company E", "sector": "Energy", "total_value": 283967000000.0, "investor_count": 3156},
+    {"stock_symbol": "SYNG", "company_name": "Synthetic Company G", "sector": "Technology", "total_value": 218194000000.0, "investor_count": 2079},
+    {"stock_symbol": "SYNF", "company_name": "Synthetic Company F", "sector": "Consumer Staples", "total_value": 211581000000.0, "investor_count": 2290},
+    {"stock_symbol": "SYNI", "company_name": "Synthetic Company I", "sector": "Financials", "total_value": 182098000000.0, "investor_count": 2272},
+    {"stock_symbol": "SYNH", "company_name": "Synthetic Company H", "sector": "Health Care", "total_value": 170722000000.0, "investor_count": 1892},
+    {"stock_symbol": "SYNJ", "company_name": "Synthetic Company J", "sector": "Industrials", "total_value": 160290000000.0, "investor_count": 1636},
+    {"stock_symbol": "SYNK", "company_name": "Synthetic Company K", "sector": "Energy", "total_value": 148460000000.0, "investor_count": 1721},
+    {"stock_symbol": "SYNL", "company_name": "Synthetic Company L", "sector": "Consumer Staples", "total_value": 108335000000.0, "investor_count": 1566},
+    {"stock_symbol": "SYNM", "company_name": "Synthetic Company M", "sector": "Technology", "total_value": 102904000000.0, "investor_count": 1235},
+    {"stock_symbol": "SYNN", "company_name": "Synthetic Company N", "sector": "Health Care", "total_value": 96182000000.0, "investor_count": 1305},
+    {"stock_symbol": "SYNO", "company_name": "Synthetic Company O", "sector": "Financials", "total_value": 86192000000.0, "investor_count": 1509},
+    {"stock_symbol": "SYNP", "company_name": "Synthetic Company P", "sector": "Industrials", "total_value": 78850000000.0, "investor_count": 1153},
+    {"stock_symbol": "SYNQ", "company_name": "Synthetic Company Q", "sector": "Energy", "total_value": 74979000000.0, "investor_count": 1337},
+    {"stock_symbol": "SYNR", "company_name": "Synthetic Company R", "sector": "Consumer Staples", "total_value": 60319000000.0, "investor_count": 1224},
+    {"stock_symbol": "SYNS", "company_name": "Synthetic Company S", "sector": "Technology", "total_value": 46319000000.0, "investor_count": 828},
+    {"stock_symbol": "SYNU", "company_name": "Synthetic Company U", "sector": "Financials", "total_value": 45824000000.0, "investor_count": 912},
+    {"stock_symbol": "SYNT", "company_name": "Synthetic Company T", "sector": "Health Care", "total_value": 43678000000.0, "investor_count": 1058},
+    {"stock_symbol": "SYNW", "company_name": "Synthetic Company W", "sector": "Energy", "total_value": 38740000000.0, "investor_count": 610},
+    {"stock_symbol": "SYNV", "company_name": "Synthetic Company V", "sector": "Industrials", "total_value": 36306000000.0, "investor_count": 779},
+    {"stock_symbol": "SYNY", "company_name": "Synthetic Company Y", "sector": "Technology", "total_value": 27532000000.0, "investor_count": 716},
+    {"stock_symbol": "SYNX", "company_name": "Synthetic Company X", "sector": "Consumer Staples", "total_value": 27484000000.0, "investor_count": 554},
+    {"stock_symbol": "SYNZ", "company_name": "Synthetic Company Z", "sector": "Health Care", "total_value": 25281000000.0, "investor_count": 563},
+    {"stock_symbol": "SYNB1", "company_name": "Synthetic Company B1", "sector": "Industrials", "total_value": 22592000000.0, "investor_count": 478},
+    {"stock_symbol": "SYNA1", "company_name": "Synthetic Company A1", "sector": "Financials", "total_value": 22269000000.0, "investor_count": 476},
+    {"stock_symbol": "SYND1", "company_name": "Synthetic Company D1", "sector": "Consumer Staples", "total_value": 17501000000.0, "investor_count": 408},
+    {"stock_symbol": "SYNC1", "company_name": "Synthetic Company C1", "sector": "Energy", "total_value": 16405000000.0, "investor_count": 437}
+   ],
+   "headers": {
+    "X-RateLimit-Limit": "180",
+    "X-RateLimit-Remaining": "179"
+   }
+  }
+ ]
+}

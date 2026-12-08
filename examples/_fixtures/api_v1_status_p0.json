@@ -1,0 +1,32 @@
+{
+ "synthetic": true,
+ "about": "Synthetic fixture for offline runs (FINUTIES_MODE=fixtures). Generated numbers, not real data.",
+ "responses": [
+  {
+   "status": 200,
+   "body": {
+    "generated_at": "2026-11-27T06:00:00Z",
+    "overall": "green",
+    "summary": {
+     "total": 7,
+     "green": 7,
+     "yellow": 0,
+     "red": 0,
+     "unknown": 0,
+     "stale_domains": []
+    },
+    "domains": [
+     {"domain": "filings", "budget_hours": 48, "status": "green", "has_rows": true, "freshness_ok": true, "latest_data_date": "2026-11-27", "data_age_hours": 9.6, "coverage_through": "2026-11-27"},
+     {"domain": "ownership", "budget_hours": 168, "status": "green", "has_rows": true, "freshness_ok": true, "latest_data_date": "2026-11-26", "data_age_hours": 50.4, "coverage_through": "2026-11-26"},
+     {"domain": "equities", "budget_hours": 48, "status": "green", "has_rows": true, "freshness_ok": true, "latest_data_date": "2026-11-25", "data_age_hours": 19.2, "coverage_through": "2026-11-25"},
+     {"domain": "positioning", "budget_hours": 192, "status": "green", "has_rows": true, "freshness_ok": true, "latest_data_date": "2026-11-27", "data_age_hours": 96.0, "coverage_through": "2026-11-27"},
+     {"domain": "rates", "budget_hours": 72, "status": "green", "has_rows": true, "freshness_ok": true, "latest_data_date": "2026-11-26", "data_age_hours": 43.2, "coverage_through": "2026-11-26"},
+     {"domain": "economics", "budget_hours": 72, "status": "green", "has_rows": true, "freshness_ok": true, "latest_data_date": "2026-11-25", "data_age_hours": 50.4, "coverage_through": "2026-11-25"},
+     {"domain": "calendar", "budget_hours": 48, "status": "green", "has_rows": true, "freshness_ok": true, "latest_data_date": "2026-11-27", "data_age_hours": 38.4, "coverage_through": "2026-11-27"}
+    ],
+    "cached": false,
+    "synthetic": true
+   }
+  }
+ ]
+}
